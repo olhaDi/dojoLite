@@ -1,0 +1,12 @@
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# Dependencies & Playwright output
+node_modules/
+playwright-report/
+test-results/
+blob-report/
+.playwright/
+
+# App under test: separate repo (qa-senpai/dojo.lms.lite), checked out by CI
+dojo.lms.lite/

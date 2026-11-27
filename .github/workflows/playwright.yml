@@ -1,0 +1,71 @@
+name: Playwright Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out tests
+        uses: actions/checkout@v4
+
+      # The app under test is a separate repository; pin it so test runs are reproducible.
+      - name: Check out Dojo LMS Lite
+        uses: actions/checkout@v4
+        with:
+          repository: qa-senpai/dojo.lms.lite
+          ref: 76f930294a6218d0a3b15160aa3feec3e7656bc6
+          path: dojo.lms.lite
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            dojo.lms.lite/package-lock.json
+
+      - name: Install test dependencies
+        run: npm ci
+
+      - name: Typecheck, lint and format check
+        run: npm run check
+
+      - name: Install app dependencies
+        working-directory: dojo.lms.lite
+        run: npm ci
+
+      - name: Build app
+        working-directory: dojo.lms.lite
+        run: npm run build
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        run: npx playwright test
+        env:
+          CI: "true"
+
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 7

@@ -1,0 +1,8 @@
+node_modules/
+dojo.lms.lite/
+playwright-report/
+test-results/
+.playwright/
+.playwright-cli/
+package-lock.json
+.claude/

@@ -1,7 +1,15 @@
 {
   "recommendations": [
+    "ms-playwright.playwright",
     "dbaeumer.vscode-eslint",
     "esbenp.prettier-vscode",
-    "ms-playwright.playwright"
-  ]
+    "github.vscode-github-actions",
+    "anthropic.claude-code",
+    "streetsidesoftware.code-spell-checker",
+    "streetsidesoftware.code-spell-checker-ukrainian",
+    "yoavbls.pretty-ts-errors",
+    "usernamehw.errorlens",
+    "mikestead.dotenv"
+  ],
+  "unwantedRecommendations": ["rvest.vs-code-prettier-eslint"]
 }

@@ -21,4 +21,18 @@ export class DashboardPage extends BasePage {
     await expect(this.locators.heading).toBeVisible();
     await expect(this.locators.userName).toHaveText(userName);
   }
+
+  async expectHeaderShows(userName: string): Promise<void> {
+    await expect(this.locators.userName).toHaveText(userName);
+    await expect(this.locators.signOutButton).toBeVisible();
+  }
+
+  async expectHeaderHidden(): Promise<void> {
+    await expect(this.locators.userName).toBeHidden();
+    await expect(this.locators.signOutButton).toBeHidden();
+  }
+
+  async expectHeadingHidden(): Promise<void> {
+    await expect(this.locators.heading).toBeHidden();
+  }
 }

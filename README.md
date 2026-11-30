@@ -41,7 +41,33 @@ BASE_URL=http://localhost:3000 npx playwright test     # bash
 $env:BASE_URL="http://localhost:3000"; npx playwright test   # PowerShell
 ```
 
+Run a subset by tag or test ID:
+
+```bash
+npx playwright test --grep @smoke      # tags: @auth, @smoke, @regression, @student, ...
+npx playwright test --grep AUTH-001    # one test by its ID
+```
+
 Open the last HTML report with `npx playwright show-report`.
+
+## Project structure
+
+```
+e2e-tests/
+  data/      test users
+  pages/     page objects
+  tests/     <feature>-tests.spec.ts
+specs/       test plans
+.claude/     Claude Code agents and skills for planning and generating tests
+```
+
+## Generating tests with Claude Code
+
+1. Ask the `playwright-test-planner` agent for a plan; it saves `specs/<feature>.plan.md`.
+2. Ask the `playwright-test-generator` agent to turn the plan into tests.
+3. If a test fails, ask the `playwright-test-healer` agent to fix it.
+
+Conventions for tests and page objects are in [AGENTS.md](AGENTS.md).
 
 ## CI
 

@@ -11,7 +11,10 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   timeout: 30000,
-  reporter: [["list"], ["html", { open: "never" }]],
+  // On CI, the github reporter adds failure annotations to the run summary and PR diff.
+  reporter: process.env.CI
+    ? [["github"], ["list"], ["html", { open: "never" }]]
+    : [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: baseURL ?? "http://127.0.0.1:3106",
     trace: "retain-on-failure",

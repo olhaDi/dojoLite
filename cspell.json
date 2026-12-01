@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "language": "en,uk",
+  "import": ["@cspell/dict-uk-ua/cspell-ext.json"],
+  "useGitignore": true,
+  "ignorePaths": [
+    "node_modules/**",
+    "dojo.lms.lite/**",
+    "playwright-report/**",
+    "test-results/**",
+    ".playwright/**",
+    ".playwright-cli/**",
+    "package-lock.json"
+  ],
+  "words": ["dojolite", "networkidle"]
+}

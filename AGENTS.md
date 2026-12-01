@@ -29,7 +29,7 @@ npx playwright test                          # all tests (needs the app built in
 npx playwright test --grep @smoke            # by tag
 npx playwright test --grep AUTH-001          # by ID
 BASE_URL=http://localhost:3000 npx playwright test   # against an already running app
-npm run check                                # typecheck + lint + format check
+npm run check                                # typecheck + lint + format check + spellcheck
 ```
 
 Run `npm run check` and the affected tests before you report work as done.
@@ -57,6 +57,7 @@ Run `npm run check` and the affected tests before you report work as done.
 ## Code style
 
 Prettier (double quotes, printWidth 100, LF) and type-aware ESLint with `eslint-plugin-playwright`.
+CSpell checks English and Ukrainian (`cspell.json`); add real project words to its `words` list.
 TypeScript is strict.
 
 ## Known issues

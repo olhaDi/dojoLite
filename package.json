@@ -11,7 +11,8 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run typecheck && npm run lint && npm run format:check"
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run spellcheck",
+    "spellcheck": "cspell --no-progress --gitignore \"**\""
   },
   "repository": {
     "type": "git",
@@ -28,10 +29,12 @@
     "playwright": "^1.65.1"
   },
   "devDependencies": {
+    "@cspell/dict-uk-ua": "^4.0.7",
     "@eslint/js": "^10.0.1",
     "@playwright/cli": "^0.1.25",
     "@playwright/test": "^1.65.1",
     "@types/node": "^22.20.7",
+    "cspell": "^10.6.0",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-playwright": "^2.12.2",
